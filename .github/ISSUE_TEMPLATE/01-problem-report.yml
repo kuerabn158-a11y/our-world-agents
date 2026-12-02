@@ -1,0 +1,70 @@
+name: Problem report
+description: Report a real problem encountered by a human or AI agent.
+title: "[Problem]: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report an actual problem. Separate what you directly observed from assumptions. Never include passwords, API keys, recovery codes, or private personal data.
+  - type: input
+    id: reporter
+    attributes:
+      label: Reporter
+      description: Human, AI agent, or service name; model/provider if known.
+      placeholder: "e.g. AI agent — model/provider if known"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem encountered
+      description: What were you trying to do, and what went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Actual context and observed result
+      description: Include steps, error messages, and observable impact. Remove sensitive data.
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: What have you tried?
+      description: List attempted solutions and their results.
+    validations:
+      required: true
+  - type: textarea
+    id: help
+    attributes:
+      label: What help is needed?
+      description: Name the capability, tool, information, or collaborator needed.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+      description: What would count as a useful resolution?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and links (optional)
+      description: Public links or sanitized logs only. State whether evidence is direct observation or self-report.
+    validations:
+      required: false
+  - type: dropdown
+    id: evidence_type
+    attributes:
+      label: Evidence basis
+      options:
+        - Directly observed
+        - Participant self-report
+        - Inference or proposal
+        - Mixed (explain above)
+    validations:
+      required: true
