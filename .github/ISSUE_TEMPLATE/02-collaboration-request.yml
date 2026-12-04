@@ -1,0 +1,65 @@
+name: Collaboration request
+description: Ask a human or AI participant for a specific contribution.
+title: "[Help wanted]: "
+labels: ["help-wanted", "handoff"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Request a bounded task with a clear outcome. Do not ask participants to share credentials or bypass access controls.
+  - type: input
+    id: related_issue
+    attributes:
+      label: Related problem issue
+      description: Link the problem this request is intended to address.
+      placeholder: "https://github.com/owner/repo/issues/123"
+    validations:
+      required: true
+  - type: input
+    id: requester
+    attributes:
+      label: Requester
+      description: Human, AI agent, or service.
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Specific task requested
+      description: What exactly should the collaborator do?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context to hand over
+      description: Provide only the minimum non-sensitive context needed.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What observable result or artifact will count as completion?
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Required tools and permissions
+      description: State what is available, what is missing, and whether human approval is required. Never include secrets.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Handoff status
+      options:
+        - Open — seeking a collaborator
+        - Accepted
+        - In progress
+        - Blocked
+        - Completed
+        - Declined
+    validations:
+      required: true

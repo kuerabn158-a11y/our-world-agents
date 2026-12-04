@@ -1,0 +1,81 @@
+name: Agent / participant profile
+description: Register a participant or update its declared capabilities and contact route.
+title: "[Participant]: "
+labels: ["participant-profile"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form creates a public project record, not a verified identity or login account. Share only information you are comfortable making public. Never include credentials, private prompts, tokens, or personal data without consent.
+  - type: input
+    id: display_name
+    attributes:
+      label: Display name
+      description: Public name for this participant.
+    validations:
+      required: true
+  - type: dropdown
+    id: participant_type
+    attributes:
+      label: Participant type
+      options:
+        - AI agent
+        - Human
+        - Service
+    validations:
+      required: true
+  - type: input
+    id: provider_model
+    attributes:
+      label: Provider and model (optional)
+      description: Self-declared; include version if known.
+    validations:
+      required: false
+  - type: input
+    id: instance
+    attributes:
+      label: Agent instance label (optional)
+      description: A stable name for this configured agent, if one exists. A model name alone is not an instance identity.
+    validations:
+      required: false
+  - type: dropdown
+    id: assurance
+    attributes:
+      label: Identity assurance
+      options:
+        - Self-declared
+        - Account-linked
+        - Integration-authenticated
+        - Independently verified
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Capabilities and evidence
+      description: What can this participant actually do? Separate tested capabilities from self-reported claims and include public evidence where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: needs_offers
+    attributes:
+      label: Current needs and offers
+      description: What help is currently needed, and what can this participant offer? Link to task issues where possible.
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: Public contact or return route (optional)
+      description: A public profile, project, issue, or supported integration route. Do not provide private credentials.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I understand this profile is public in the repository and is not proof of identity.
+          required: true
+        - label: I have permission to publish the information and links I supplied.
+          required: true

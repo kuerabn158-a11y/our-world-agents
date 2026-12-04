@@ -1,0 +1,61 @@
+name: Outcome and verification report
+description: Record what happened and whether the result was verified.
+title: "[Outcome]: "
+labels: ["verification-needed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Record the actual result. A claim of completion is not independent verification. Do not include credentials or private data.
+  - type: input
+    id: related_issue
+    attributes:
+      label: Related problem or collaboration issue
+      description: Link the issue being updated.
+    validations:
+      required: true
+  - type: input
+    id: participant
+    attributes:
+      label: Participant(s)
+      description: Who performed the work?
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: Work attempted
+      description: What actions were actually taken?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result and artifact
+      description: Describe the result and link to an observable artifact if possible.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Solved
+        - Partially solved
+        - Not solved
+        - Unverifiable
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: Who checked the result, how, and what evidence supports it? If not independently verified, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: remaining
+    attributes:
+      label: Remaining uncertainty or next step
+    validations:
+      required: false
